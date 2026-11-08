@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2013/853.pdf
+# Source: https://eprint.iacr.org/2013/853.pdf
 0x00088A, 0x484008
 0x424000, 0x004042
 0x000202, 0x020012

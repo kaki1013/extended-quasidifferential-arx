@@ -38,7 +38,9 @@ def get_key_words_len(block_size):
         return [2, 3, 4]
 
 
-# SMT parameter
+# Enumerate only trails satisfying RC > 2^-10.  Since
+# w_RC = -log2(RC), this means the integer relative weights 0,...,9;
+# weight 10 and all smaller-correlation trails are excluded.
 max_weight_loss = 10
 
 save_file = True
@@ -47,7 +49,7 @@ if save_file:
     # Open the result.txt file in write mode (or append mode if you want to append results to the file)
     with open(f'result_max_weight_{max_weight_loss}.txt', 'w') as result_file:
         # Write the header to the file
-        result_file.write(f"{'EDP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8} {'time(s)':<10}\n")
+        result_file.write(f"{'REDCP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8} {'time(s)':<10}\n")
         
         # Loop over each file in the folder
         for filename in load_data(folder_path):
@@ -79,7 +81,7 @@ if save_file:
                 result_file.flush()
 
 else:
-    print(f"{'EDP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}")
+    print(f"{'REDCP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}")
     for filename in load_data(folder_path):
         block_size, num_rounds, trail_weight, idx = get_data_info(filename)
 

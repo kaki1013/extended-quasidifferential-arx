@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2013/853.pdf
+# Source: https://eprint.iacr.org/2013/853.pdf
 0x0A60, 0x4205
 0x0211, 0x0A04
 0x2800, 0x0010

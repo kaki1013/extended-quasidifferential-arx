@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2014/922.pdf
-# pr[m=2] != pr[m=3 or m=4]
+# Source: https://eprint.iacr.org/2014/922.pdf
+# Note: pr[m=2] != pr[m=3 or m=4]
 0x8054, 0xA900
 0x0000, 0xA402
 0xA402, 0x3408

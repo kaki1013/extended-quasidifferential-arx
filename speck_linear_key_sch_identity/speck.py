@@ -42,7 +42,7 @@ for (weight, solution) in sols:
         p_str = " ".join(f"{pi:0{format_length}x}" for pi in p_tuple)
         print(f"    {p_str} {q:0{format_length}x} {u:0{format_length}x} {v:0{format_length}x}")
 
-# calculating EDP
+# calculating REDCP
 print("Summary:")
 print(f"{'s':>3} {'weight':>8} {'value':>15}")
 total_avg_proba = 0
@@ -50,7 +50,7 @@ for (weight, solution) in sols:
     s = common.compute_sign_speck(diffs, solution, word_size, key_words)
     print(f"{s:>3} {weight:>8} {s * 2**(-weight):>15.9f}")
     total_avg_proba += s * 2**(-weight)
-print("EDP:", total_avg_proba)
+print("REDCP:", total_avg_proba)
 
 # Print the cumulative normalized correlation after each weight.
 print()

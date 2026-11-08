@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2019/1438.pdf
-# https://eprint.iacr.org/2024/126.pdf
+# Source: https://eprint.iacr.org/2019/1438.pdf
+# Source: https://eprint.iacr.org/2024/126.pdf
 0x00800a080808, 0x0800124a0848
 0x000092400040, 0x400000104200
 0x000000820200, 0x000000001202

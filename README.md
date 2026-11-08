@@ -14,8 +14,9 @@ The code adapts the extended quasidifferential framework to the ARX block
 ciphers SPECK and CHAM. It builds SMT models that enumerate quasidifferential
 trails compatible with a fixed differential characteristic while incorporating
 the cipher's key schedule. The signed trail contributions can then be summed
-to study the expected differential probability (EDP) relative to the usual
-independence-based estimate.
+to estimate the expected differential characteristic probability (EDCP). The
+normalized finite-cutoff sum is reported as the relative expected differential
+characteristic probability (REDCP).
 
 The repository also contains the key-schedule variants used in the manuscript
 to compare nonlinear and linear schedules while keeping the SPECK round
@@ -27,7 +28,7 @@ function fixed.
 | --- | --- |
 | `speck_original/` | SPECK round function with the original nonlinear SPECK key schedule. |
 | `speck_linear_key_sch_identity/` | SPECK round function with the simple cyclic linear schedule, where round `i` uses `K[i mod m]`. |
-| `speck_linear_key_sch_cham-like/` | SPECK round function with the linear key schedule derived from CHAM. |
+| `speck_linear_key_sch_cham-like/` | SPECK round function with the explicitly specified CHAM-derived linear construction used in the manuscript. |
 | `cham/` | CHAM analysis with its original linear key schedule. |
 | `zero_verification/` | Exhaustive C++ checks used for the zero-correlation verification discussed in the manuscript. |
 
@@ -45,16 +46,16 @@ Within each Python analysis directory:
 
 The experiments reported in the manuscript used:
 
-- Ubuntu 24.04.1 LTS
+- Ubuntu 24.04.4 LTS
 - Python 3.10.20
-- Boolector 3.2.4 through PyBoolector 3.2.4
+- Boolector 3.2.4 through PyBoolector 3.2.4.20240823.1
 - GCC with C++17 support for the exhaustive verification programs
 
 PyBoolector must be importable as `pyboolector`. For example, in a suitable
 Python environment:
 
 ```bash
-python -m pip install pyboolector==3.2.4
+python -m pip install pyboolector==3.2.4.20240823.1
 ```
 
 Exact package availability may depend on the operating system and Python
@@ -66,6 +67,17 @@ enabled.
 Characteristic files are read from a `data/` directory below the selected
 implementation directory. Blank lines and lines beginning with `#` are
 ignored.
+
+Every committed file uses the same metadata order: one or more `# Source:`
+lines first, optional `# Note:` lines next, and the characteristic data last.
+For example:
+
+```text
+# Source: https://example.org/paper.pdf
+# Note: The file contains the fully specified prefix because the source omits the final boundary difference.
+left_difference,right_difference
+...
+```
 
 SPECK files use one pair of hexadecimal word differences per line:
 
@@ -149,10 +161,49 @@ at least `2^(-(t-1))`; adjust the bound when reproducing a particular table or
 figure.
 
 The accumulated value printed by the current scripts is the normalized signed
-sum, corresponding to the relative EDP (REDP). Multiplying it by the product
-of the one-round differential probabilities gives the truncated EDP estimate.
-Because trails below the cutoff are omitted, the result is an estimate rather
-than an exact EDP unless the enumeration is complete.
+sum, corresponding to REDCP. Multiplying it by the product of the one-round
+differential probabilities gives the finite-cutoff EDCP estimate. Because
+trails below the cutoff are omitted, a positive result is not by itself a
+proof that the exact EDCP is positive.
+
+## Modified CHAM-derived comparison construction
+
+The comparison schedule is a construction evaluated with the SPECK round
+function; it is not a standardized CHAM parameter set. It preserves CHAM's
+two linear transformations while extending the round-key indexing to odd
+numbers of master-key words. Define
+
+```text
+A(K) = K xor ROL1(K) xor ROL8(K)
+B(K) = K xor ROL1(K) xor ROL11(K).
+```
+
+For each master-key word `K[j]`, set `RK[j] = A(K[j])` and
+`RK[phi_m(j)] = B(K[j])`, where
+
+```text
+phi_m(j) = m                  if m is odd and j = 0,
+           (m + j) xor 1      otherwise.
+```
+
+Here, `xor 1` flips the least significant bit of the integer index. For even
+`m`, this is exactly CHAM's original indexing. For odd `m`, `phi_m` is a
+permutation of `m, ..., 2m-1`, so all `2m` round-key indices are defined once.
+Round `i` uses `RK[i mod 2m]`. In particular, for `m = 3`, the exact six-key
+sequence is
+
+```text
+RK0 = A(K0)
+RK1 = A(K1)
+RK2 = A(K2)
+RK3 = B(K0)
+RK4 = B(K2)
+RK5 = B(K1)
+```
+
+This extension removes duplicate or undefined round-key indices. It does not
+claim that the complete master-key-to-round-key map is injective. The REDCP
+results in the manuscript are generated using this modified construction.
 
 ## Exhaustive zero-correlation checks
 

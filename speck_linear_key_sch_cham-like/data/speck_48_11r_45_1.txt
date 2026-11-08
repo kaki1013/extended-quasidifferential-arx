@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2019/1318.pdf
+# Source: https://eprint.iacr.org/2019/1318.pdf
 0x080048, 0x080800
 0x400000, 0x004000
 0x000000, 0x020000

@@ -1,4 +1,5 @@
-# https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_32.py
+# Source: https://www.iacr.org/archive/fse2014/85400194/85400194.pdf
+# Source: https://eprint.iacr.org/2022/837.pdf
 0x0211, 0x0A04
 0x2800, 0x0010
 0x0040, 0x0000

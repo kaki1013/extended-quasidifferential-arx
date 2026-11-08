@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2018/899.pdf
-# no last round
+# Source: https://eprint.iacr.org/2018/899.pdf
+# Note: The source omits the final boundary difference; this file contains the eight fully specified rounds.
 0x14ac, 0x5209
 0x0a20, 0x4205
 0x0211, 0x0a04

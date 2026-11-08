@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2018/899.pdf
+# Source: https://eprint.iacr.org/2018/899.pdf
 0x020888, 0x5a4208
 0xd24000, 0x005042
 0x008202, 0x020012

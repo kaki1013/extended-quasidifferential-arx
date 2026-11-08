@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2024/126.pdf
+# Source: https://eprint.iacr.org/2024/126.pdf
 0xa000, 0x0508
 0x0448, 0x1068
 0x80a0, 0xc100

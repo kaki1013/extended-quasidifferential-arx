@@ -1,4 +1,4 @@
-# https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_32.py
+# Source: https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_32.py
 0x2800, 0x0010
 0x0040, 0x0000
 0x8000, 0x8000

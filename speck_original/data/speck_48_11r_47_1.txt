@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2014/922.pdf
+# Source: https://eprint.iacr.org/2014/922.pdf
 0x202040, 0x082921
 0x480901, 0x094009
 0x080802, 0x42084A

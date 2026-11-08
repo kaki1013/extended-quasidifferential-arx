@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2014/922.pdf
+# Source: https://eprint.iacr.org/2014/922.pdf
 0x00000009, 0x01000000
 0x08000000, 0x00000000
 0x00080000, 0x00080000

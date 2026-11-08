@@ -1,4 +1,4 @@
-# https://www.iacr.org/archive/fse2014/85400194/85400194.pdf
+# Source: https://www.iacr.org/archive/fse2014/85400194/85400194.pdf
 0x49200020, 0x20082100
 0x00410100, 0x00000901
 0x00004800, 0x00000008

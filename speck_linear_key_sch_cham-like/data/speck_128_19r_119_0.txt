@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2016/407.pdf
-# https://eprint.iacr.org/2023/566.pdf
+# Source: https://eprint.iacr.org/2016/407.pdf
+# Source: https://eprint.iacr.org/2023/566.pdf
 0x0124000400000000, 0x0801042004000000
 0x0800202000000000, 0x4808012020000000
 0x4800010000000000, 0x0840080100000002

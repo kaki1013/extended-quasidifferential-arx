@@ -40,7 +40,7 @@ if save_file:
     # Open the result.txt file in write mode (or append mode if you want to append results to the file)
     with open(f'result_max_weight_{max_weight_loss}.txt', 'w') as result_file:
         # Write the header to the file
-        result_file.write(f"{'EDP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}\n")
+        result_file.write(f"{'REDCP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}\n")
         
         # Loop over each file in the folder
         for filename in load_data(folder_path):
@@ -64,7 +64,7 @@ if save_file:
                 result_file.write(f"{total_avg_proba:<10.4f} {block_size:<8} {num_rounds:<8} {trail_weight:<8} {idx:<8} {key_words:<8}\n")
 
 else:
-    print(f"{'EDP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}")
+    print(f"{'REDCP':<10} {'block':<8} {'round':<8} {'weight':<8} {'idx':<8} {'key':<8}")
     for filename in load_data(folder_path):
         block_size, num_rounds, trail_weight, idx = get_data_info(filename)
 

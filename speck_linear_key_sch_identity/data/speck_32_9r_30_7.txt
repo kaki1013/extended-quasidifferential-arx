@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2016/407.pdf
+# Source: https://eprint.iacr.org/2016/407.pdf
 0x0211, 0x0A04
 0x2800, 0x0010
 0x0040, 0x0000

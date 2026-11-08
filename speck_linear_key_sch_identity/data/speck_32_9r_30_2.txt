@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2023/566.pdf
+# Source: https://eprint.iacr.org/2023/566.pdf
 0x7448, 0xb0f8
 0x01e0, 0xc202
 0x020f, 0x0a04

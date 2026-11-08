@@ -14,6 +14,19 @@ def get_diff(filename):
             diffs.append((int(a, 16), int(b, 16)))
     return diffs
 
+
+def cham_derived_second_index(master_key_index, key_words):
+    """Return the B-branch round-key index in the modified CHAM-derived schedule.
+
+    For even ``key_words``, this is exactly CHAM's ``(m + i) xor 1``
+    indexing.  For odd ``key_words``, keeping index ``m`` fixed for ``i = 0``
+    makes the map a permutation of ``m, ..., 2m - 1`` and avoids the collision
+    and missing round key that the original indexing would create.
+    """
+    if key_words % 2 == 1 and master_key_index == 0:
+        return key_words
+    return (key_words + master_key_index) ^ 1
+
 def speck_1r(btor, diffs, nb_bits, data_mask, key_mask, weight, i, rk_mask, key_words):
     """Encode a SPECK round and accumulate its mask into RK[i mod 2m]."""
     u, v = data_mask
@@ -43,7 +56,7 @@ def speck_1r(btor, diffs, nb_bits, data_mask, key_mask, weight, i, rk_mask, key_
 
 # with considering key-schedule
 def speck_quasidifferential_trails(diffs, nb_bits, key_words):
-    """Build the SMT model for SPECK with the CHAM-like linear key schedule."""
+    """Build SPECK with the modified CHAM-derived linear key schedule."""
     btor = Boolector()
     btor.Set_opt(pyboolector.BTOR_OPT_MODEL_GEN, 1)
     btor.Set_opt(pyboolector.BTOR_OPT_INCREMENTAL, 1)
@@ -57,7 +70,7 @@ def speck_quasidifferential_trails(diffs, nb_bits, key_words):
     p = [[btor.Var(btor.BitVecSort(nb_bits), "p%d_%d" % (mi, i)) for i in range(nb_rounds + 1)] for mi in range(key_words-1)]
     q = [btor.Var(btor.BitVecSort(nb_bits), "q%d" % i) for i in range(nb_rounds + 1)]
 
-    # masks for cham-like key schedule
+    # Masks for the modified CHAM-derived key schedule.
     rk_mask = [btor.Const(0, nb_bits)] * (2 * key_words)
     
     weight = btor.Const(0, nb_bits)
@@ -69,13 +82,21 @@ def speck_quasidifferential_trails(diffs, nb_bits, key_words):
         # data & key
         weight = speck_1r(btor, diffs, nb_bits, data_mask, key_mask, weight, i, rk_mask, key_words)
 
-    # Enforce the transpose of CHAM's linear key expansion (paper, Eq. (5)).
+    # Enforce the transpose of the modified CHAM-derived linear construction:
+    #   RK_i        = A(K_i),
+    #   RK_phi_m(i) = B(K_i),
+    # where A(x)=x xor ROL1(x) xor ROL8(x) and
+    #       B(x)=x xor ROL1(x) xor ROL11(x).
+    second_indices = [
+        cham_derived_second_index(i, key_words) for i in range(key_words)
+    ]
+    assert sorted(second_indices) == list(range(key_words, 2 * key_words))
     for i in range(key_words):
         v1 = rk_mask[i]
-        v2 = rk_mask[(i + key_words) ^ 1]
+        v2 = rk_mask[second_indices[i]]
 
-        # tmp = btor.Ror(v1, 8) ^ (v1 ^ v2) ^ btor.Ror(v1 ^ v2, 1) ^ btor.Ror(v1, 11)
-        tmp = rotate_right(btor, v1, 8, nb_bits) ^ (v1 ^ v2) ^ rotate_right(btor, v1 ^ v2, 1, nb_bits) ^ rotate_right(btor, v1, 11, nb_bits)
+        # A^T(v1) xor B^T(v2) = 0.
+        tmp = rotate_right(btor, v1, 8, nb_bits) ^ (v1 ^ v2) ^ rotate_right(btor, v1 ^ v2, 1, nb_bits) ^ rotate_right(btor, v2, 11, nb_bits)
         btor.Assert(tmp == 0)
 
     # key

@@ -1,4 +1,4 @@
-# https://www.iacr.org/archive/fse2014/85400194/85400194.pdf
+# Source: https://www.iacr.org/archive/fse2014/85400194/85400194.pdf
 0x0A60, 0x4205
 0x0211, 0x0A04
 0x2800, 0x0010

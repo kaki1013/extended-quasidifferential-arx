@@ -1,4 +1,6 @@
-# https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_32.py
+# Source: https://eprint.iacr.org/2016/209.pdf
+# Source: https://eprint.iacr.org/2022/837.pdf
+# Note: The first source evaluates the differential; the exact dominant characteristic is listed in Appendix D.2 of the second source.
 0x8054, 0xA900
 0x0000, 0xA402
 0xE402, 0x7408

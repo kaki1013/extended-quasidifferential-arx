@@ -66,8 +66,8 @@ btor, trail_weight  = common.cham_quasidifferential_trails(diffs, word_size, key
 total_avg_proba = 0
 
 # out("")
-# out("Cumulative EDP:")
-# out(f"{'trail_weight ':>8} {'EDP':>12} {'time':>10}")
+# out("Cumulative REDCP:")
+# out(f"{'trail_weight ':>8} {'REDCP':>12} {'time':>10}")
 
 for w in range(start_weight_loss, max_weight_loss):
     out("=" * 60)
@@ -98,8 +98,8 @@ for w in range(start_weight_loss, max_weight_loss):
         out(f"{s:>3} {w:>8} {s*2**(-w):>10.6f}")
 
     out("")
-    out("Cumulative EDP:")
-    out(f"{'weight':>8} {'EDP':>12} {'weight time':>14}")
+    out("Cumulative REDCP:")
+    out(f"{'weight':>8} {'REDCP':>12} {'weight time':>14}")
     out(f"{w:>8} {total_avg_proba:>12.6f} {elapsed:>13.2f}s")
     out("")
 

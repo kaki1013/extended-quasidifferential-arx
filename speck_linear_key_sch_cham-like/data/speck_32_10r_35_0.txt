@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2016/209.pdf
+# Source: https://eprint.iacr.org/2016/209.pdf
 0x2040, 0x0040
 0x8000, 0x8100
 0x8000, 0x8402

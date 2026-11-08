@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2018/899.pdf
-# 63 -> 61
+# Source: https://eprint.iacr.org/2018/899.pdf
+# Note: The source labels the full trail with weight 63 although its listed round weights sum to 61; this file contains the ten-round prefix of weight 52.
 0x08000000, 0x00000000
 0x00080000, 0x00080000
 0x00080800, 0x00480800

@@ -1,5 +1,5 @@
-# https://eprint.iacr.org/2016/209.pdf
-# https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_48.py
+# Source: https://eprint.iacr.org/2016/209.pdf
+# Source: https://github.com/TimBeyne/quasidifferential-trails/blob/master/arx/speck_48.py
 0x504200, 0x004240
 0x001202, 0x020002
 0x000010, 0x100000

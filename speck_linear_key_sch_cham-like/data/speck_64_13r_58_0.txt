@@ -1,4 +1,4 @@
-# https://eprint.iacr.org/2013/853.pdf
+# Source: https://eprint.iacr.org/2013/853.pdf
 0x00802490, 0x10800004
 0x80808020, 0x04808000
 0x24000080, 0x00040080
