@@ -144,6 +144,11 @@ python cham_all_data.py
 These scripts scan the local `data/` directory and evaluate every filename
 matching the format above for all supported key lengths.
 
+`cham_all_data.py` is a general batch helper that uses the parameter values
+defined in that script. It does not reproduce the four CHAM runs reported in
+the manuscript as a single command. The exact reported configurations are
+listed below.
+
 ## Enumeration cutoff and reported values
 
 For a quasidifferential trail, the code uses `w` for the correlation-weight
@@ -165,6 +170,34 @@ sum, corresponding to REDCP. Multiplying it by the product of the one-round
 differential probabilities gives the finite-cutoff EDCP estimate. Because
 trails below the cutoff are omitted, a positive result is not by itself a
 proof that the exact EDCP is positive.
+
+For `cham.py`, the accumulator is initialized to zero at the beginning of
+each invocation. Consequently, when `start_weight_loss` is greater than zero,
+the value labeled `Cumulative REDCP` is cumulative only within that invocation's
+weight interval; it is the interval contribution, not the cumulative value
+from weight zero. Add that contribution to the cumulative value from the
+preceding interval to obtain the cumulative REDCP reported in the manuscript.
+
+### Reproducing the reported CHAM runs
+
+The manuscript reports the following four runs. The upper bound is exclusive.
+
+| Characteristic | `start_weight_loss` | `max_weight_loss` |
+| --- | ---: | ---: |
+| CHAM-64/128, 39 rounds, weight 64 | 0 | 10 |
+| CHAM-128/128, 63 rounds, weight 127 | 0 | 8 |
+| CHAM-128/128, 63 rounds, weight 127 | 8 | 9 |
+| CHAM-128/128, 63 rounds, weight 127 | 9 | 10 |
+
+Set the corresponding parameter block in `cham.py` before each run. For the
+split CHAM-128/128 calculation, add the `[8, 9)` contribution to the final
+cumulative value from `[0, 8)`, and then add the `[9, 10)` contribution to
+obtain the cumulative values through weights 8 and 9, respectively.
+
+The repository also contains data and supports configurations that are not
+reported in the manuscript, including CHAM-128/256. The manuscript's CHAM
+results are limited to the CHAM-64/128 and CHAM-128/128 characteristics listed
+above.
 
 ## Modified CHAM-derived comparison construction
 
