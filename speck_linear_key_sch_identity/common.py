@@ -155,8 +155,10 @@ def solve_all(btor, weight, w, nb_rounds, word_size, key_words):
         distinctness_constraint(btor, [u, v, p, q], solutions, word_size, key_words)
 
         r = btor.Sat()
-        if r != btor.SAT:
+        if r == btor.UNSAT:
             return solutions
+        if r != btor.SAT:
+            raise RuntimeError(f"Unexpected solver status {r} at relative weight {w}")
         
 
         solutions.append([

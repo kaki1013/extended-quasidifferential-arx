@@ -55,15 +55,17 @@ def cham_quasidifferential_trails(diffs, nb_bits, key_words):
         btor.Assert(u[i][2] == u[i + 1][1])
         btor.Assert(u[i][3] == u[i + 1][2])
 
-        # Accumulate the data-path mask entering RK[i mod 2m].
-        rk_mask[i % (2 * key_words)] += v_
+        # Walsh factors for the same round key combine by XOR of their masks.
+        rk_mask[i % (2 * key_words)] ^= v_
 
     # Enforce the transpose of CHAM's linear key expansion (paper, Eq. (5)).
     for i in range(key_words):
         v1 = rk_mask[i]
         v2 = rk_mask[(i + key_words) ^ 1]
 
-        p = btor.Ror(v1, 8) ^ (v1 ^ v2) ^ btor.Ror(v1 ^ v2, 1) ^ btor.Ror(v1, 11)
+        a_transpose = v1 ^ btor.Ror(v1, 1) ^ btor.Ror(v1, 8)
+        b_transpose = v2 ^ btor.Ror(v2, 1) ^ btor.Ror(v2, 11)
+        p = a_transpose ^ b_transpose
         btor.Assert(p == 0)
 
     # end point
@@ -93,8 +95,10 @@ def solve_all(btor, weight, w, nb_rounds, word_size, key_words):
         distinctness_constraint(btor, u, solutions, word_size)
 
         r = btor.Sat()
-        if r != btor.SAT:
+        if r == btor.UNSAT:
             return solutions
+        if r != btor.SAT:
+            raise RuntimeError(f"Unexpected solver status {r} at relative weight {w}")
 
         solutions.append([
             (

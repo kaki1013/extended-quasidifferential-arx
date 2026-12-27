@@ -49,8 +49,8 @@ def speck_1r(btor, diffs, nb_bits, data_mask, key_mask, weight, i, rk_mask, key_
         btor, a, b, c, u_, v_, w_, nb_bits, i
     )
 
-    # key path
-    rk_mask[i % (2 * key_words)] += w_
+    # Walsh factors for the same round key combine by XOR of their masks.
+    rk_mask[i % (2 * key_words)] ^= w_
 
     return weight
 
@@ -145,8 +145,10 @@ def solve_all(btor, weight, w, nb_rounds, word_size, key_words):
         distinctness_constraint(btor, [u, v, p, q], solutions, word_size, key_words)
 
         r = btor.Sat()
-        if r != btor.SAT:
+        if r == btor.UNSAT:
             return solutions
+        if r != btor.SAT:
+            raise RuntimeError(f"Unexpected solver status {r} at relative weight {w}")
         
 
         solutions.append([

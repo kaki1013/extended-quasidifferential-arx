@@ -100,6 +100,9 @@ def modular_addition(btor, a, b, c, u, v, w, nb_bits, i):
 
     n = nb_bits - 1
 
+    # The two difference-only conditions also reject invalid input transitions.
+    btor.Assert((a ^ b ^ c)[0] == 0)
+    btor.Assert((c_ & ~(a_ | b_)) == 0)
     btor.Assert((u_ | v_) & ~(a_ | b_ | w_) == 0)
     btor.Assert((a_ & u_) ^ (b_ & v_) == (c_ & w_))
     btor.Assert(((a_[n] == 0) & (b_[n] == 0)) | (a_[n] & u_[n] == u_[n] ^ v_[n]))
